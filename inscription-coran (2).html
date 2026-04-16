@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EasyLearning — تسجيل القرآن الكريم</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap');
+
+  :root {
+    --green-deep: #1a4731;
+    --green-mid: #2d6a4f;
+    --green-light: #52b788;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #fdf8f0;
+    --cream-dark: #f5edd8;
+    --text-dark: #1c1c1c;
+    --text-mid: #4a4a4a;
+    --border: #e5e0d5;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--cream);
+    direction: rtl;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body { min-height: 100vh; padding: 0; margin: 0; }
+
+  .form-wrapper {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    background: white;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .form-header {
+    background: linear-gradient(150deg, var(--green-deep) 0%, var(--green-mid) 100%);
+    padding: 28px 20px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-header::before {
+    content: ''; position: absolute;
+    top: -24px; left: -24px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.10);
+  }
+  .form-header::after {
+    content: ''; position: absolute;
+    bottom: -16px; right: -16px;
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.07);
+  }
+  .logo-area {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: var(--gold); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 3px 10px rgba(201,168,76,0.4);
+    flex-shrink: 0;
+  }
+  .logo-text { color: white; font-size: 20px; font-weight: 700; }
+  .logo-text span { color: var(--gold-light); }
+  .form-header h1 {
+    font-family: 'Amiri', serif; color: white;
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 4px; line-height: 1.4;
+  }
+  .form-header p { color: rgba(255,255,255,0.65); font-size: 12px; }
+  .gold-line {
+    width: 48px; height: 2px; background: var(--gold);
+    margin: 10px auto 0; border-radius: 2px;
+  }
+
+  /* PROMO BANNER */
+  .promo-banner {
+    background: linear-gradient(135deg, #fffbf0, #fff8e6);
+    border: 2px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    text-align: center;
+    direction: rtl;
+  }
+  .promo-banner .promo-title {
+    font-family: 'Amiri', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 4px;
+  }
+  .promo-banner .promo-sub {
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+  .promo-banner .promo-tag {
+    display: inline-block;
+    margin-top: 8px;
+    background: var(--gold);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  /* BODY */
+  .form-body { padding: 20px 16px 32px; }
+
+  .section-title {
+    font-size: 11px; font-weight: 700;
+    color: var(--green-mid); letter-spacing: 0.5px;
+    margin-bottom: 12px; margin-top: 22px;
+    display: flex; align-items: center; gap: 8px;
+    text-transform: uppercase;
+  }
+  .section-title::before {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--text-mid); margin-bottom: 5px; text-align: right;
+  }
+  .field label .req { color: var(--gold); margin-left: 3px; }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'Tajawal', sans-serif;
+    color: var(--text-dark);
+    background: var(--cream);
+    direction: rtl; text-align: right;
+    outline: none; appearance: none; -webkit-appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-size: max(16px, 1rem);
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--green-light);
+    box-shadow: 0 0 0 3px rgba(82,183,136,0.12);
+    background: white;
+  }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath fill='%236b7280' d='M6 7L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+    padding-left: 36px;
+  }
+
+  .row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; direction: rtl;
+  }
+  @media (max-width: 320px) { .row { grid-template-columns: 1fr; } }
+
+  /* PRICING */
+  .pricing-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; direction: rtl;
+  }
+  .price-card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 10px 14px;
+    text-align: center; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    position: relative; background: var(--cream);
+    -webkit-user-select: none; user-select: none;
+    min-height: 120px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .price-card input[type="radio"] { display: none; }
+  .price-card.selected {
+    border-color: var(--gold);
+    background: #fffbf0;
+    box-shadow: 0 4px 14px rgba(201,168,76,0.18);
+  }
+  .price-card .badge {
+    position: absolute; top: -11px;
+    left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: white;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 10px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .price-card .old-price {
+    font-size: 12px; color: #aaa;
+    text-decoration: line-through;
+    margin-bottom: 2px;
+  }
+  .price-card .amount {
+    font-size: 28px; font-weight: 700;
+    color: var(--green-deep); line-height: 1;
+  }
+  .price-card .amount span { font-size: 14px; font-weight: 400; color: var(--text-mid); }
+  .price-card .desc { font-size: 12px; color: var(--text-mid); margin-top: 5px; line-height: 1.4; }
+  .price-card .saving {
+    display: inline-block; margin-top: 5px;
+    font-size: 11px; font-weight: 700;
+    color: var(--green-mid); background: #e8f5ee;
+    padding: 2px 8px; border-radius: 6px;
+  }
+  .price-card .next-months {
+    font-size: 10px; color: #aaa; margin-top: 4px;
+  }
+
+  #parrainField { display: none; animation: fadeDown 0.25s ease; }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .checkbox-group { display: flex; flex-wrap: wrap; gap: 8px; direction: rtl; }
+  .checkbox-item {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--cream); border: 1.5px solid var(--border);
+    border-radius: 8px; padding: 9px 13px; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 13px; color: var(--text-mid); direction: rtl;
+  }
+  .checkbox-item:has(input:checked) {
+    border-color: var(--green-light); background: #f0faf5;
+    color: var(--green-deep); font-weight: 600;
+  }
+  .checkbox-item input { accent-color: var(--green-mid); width: 16px; height: 16px; flex-shrink: 0; }
+
+  .info-banner {
+    background: #f0faf5; border: 1px solid #c3e8d4;
+    border-radius: var(--radius); padding: 12px 14px;
+    font-size: 13px; color: var(--green-deep);
+    text-align: right; direction: rtl;
+    margin-bottom: 14px; line-height: 1.7;
+  }
+  .info-banner strong { color: var(--green-mid); }
+
+  .submit-btn {
+    width: 100%; padding: 15px;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    color: white; border: none; border-radius: var(--radius);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 17px; font-weight: 700;
+    cursor: pointer; margin-top: 10px;
+    transition: opacity 0.2s;
+    box-shadow: 0 4px 16px rgba(26,71,49,0.28);
+    -webkit-appearance: none;
+  }
+  .submit-btn:active { opacity: 0.85; }
+  .submit-btn:disabled { opacity: 0.6; }
+
+  .footer-note {
+    text-align: center; font-size: 12px; color: #aaa;
+    margin-top: 14px; direction: rtl; line-height: 1.7;
+  }
+
+  /* SUCCESS */
+  #success { display: none; padding: 48px 24px; text-align: center; }
+  .success-icon { font-size: 60px; margin-bottom: 18px; }
+  #success h2 { font-family: 'Amiri', serif; color: var(--green-deep); font-size: 22px; margin-bottom: 10px; }
+  #success p { color: var(--text-mid); font-size: 14px; line-height: 1.8; direction: rtl; }
+  .ref-badge {
+    display: inline-block; margin-top: 18px;
+    padding: 9px 22px; background: var(--cream-dark);
+    border-radius: 8px; font-size: 13px; font-weight: 700;
+    color: var(--green-deep); border: 1px dashed var(--gold);
+  }
+</style>
+</head>
+<body>
+<div class="form-wrapper">
+
+  <!-- HEADER -->
+  <div class="form-header">
+    <div class="logo-area">
+      <div class="logo-icon">📖</div>
+      <div class="logo-text">Easy<span>Learning</span></div>
+    </div>
+    <h1>استمارة التسجيل<br>تعليم القرآن الكريم</h1>
+    <p>Formulaire d'inscription · Cours de Coran · Settat</p>
+    <div class="gold-line"></div>
+  </div>
+
+  <!-- FORM BODY -->
+  <div class="form-body" id="formBody">
+  <form id="inscriptionForm" novalidate>
+
+    <!-- PROMO LANCEMENT -->
+    <div class="promo-banner">
+      <div class="promo-title">🎉 عرض الإطلاق — Offre de lancement</div>
+      <div class="promo-sub">
+        الشهر الأول بنصف الثمن<br>
+        <span style="color:#888;">Le 1er mois à moitié prix</span>
+      </div>
+      <div class="promo-tag">⏳ عرض محدود — Offre limitée</div>
+    </div>
+
+    <!-- ① ÉLÈVE -->
+    <div class="section-title">👦 معلومات المتعلم — Élève</div>
+
+    <div class="row">
+      <div class="field">
+        <label><span class="req">*</span> الاسم العائلي — Nom</label>
+        <input type="text" name="nom" placeholder="بنعلي، الإدريسي..." required autocomplete="family-name">
+      </div>
+      <div class="field">
+        <label><span class="req">*</span> الاسم الشخصي — Prénom</label>
+        <input type="text" name="prenom" placeholder="يوسف، فاطمة..." required autocomplete="given-name">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label><span class="req">*</span> العمر — Âge</label>
+        <input type="number" name="age" placeholder="السن" min="1" inputmode="numeric" required>
+      </div>
+      <div class="field">
+        <label>الجنس — Sexe</label>
+        <select name="sexe">
+          <option value="">—</option>
+          <option value="ذكر">ذكر — Garçon</option>
+          <option value="أنثى">أنثى — Fille</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>المستوى الدراسي</label>
+        <select name="niveau_scolaire">
+          <option value="">—</option>
+          <option value="تمهيدي">تمهيدي — Maternelle</option>
+          <option value="ابتدائي 1-3">ابتدائي 1-3</option>
+          <option value="ابتدائي 4-6">ابتدائي 4-6</option>
+          <option value="إعدادي">إعدادي — Collège</option>
+          <option value="ثانوي">ثانوي — Lycée</option>
+          <option value="بالغ">بالغ — Adulte</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>الحي — Quartier</label>
+        <input type="text" name="quartier" placeholder="حي كمال، المركز...">
+      </div>
+    </div>
+
+    <!-- ② PARENT -->
+    <div class="section-title">👨‍👩‍👦 ولي الأمر — Parent / Tuteur</div>
+
+    <div class="row">
+      <div class="field">
+        <label><span class="req">*</span> اسم ولي الأمر</label>
+        <input type="text" name="parent_nom" placeholder="محمد العمراني..." required autocomplete="name">
+      </div>
+      <div class="field">
+        <label>الصلة — Lien</label>
+        <select name="lien_parent">
+          <option value="">—</option>
+          <option value="الأب">الأب — Père</option>
+          <option value="الأم">الأم — Mère</option>
+          <option value="آخر">آخر — Autre</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label><span class="req">*</span> واتساب — WhatsApp</label>
+        <input type="tel" name="tel" placeholder="06 / 07 ..." required inputmode="tel" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label>هاتف احتياطي</label>
+        <input type="tel" name="tel2" placeholder="اختياري" inputmode="tel">
+      </div>
+    </div>
+
+    <!-- ③ NIVEAU CORAN -->
+    <div class="section-title">📖 المستوى القرآني — Niveau en Coran</div>
+
+    <div class="field">
+      <label>المستوى الحالي — Niveau actuel</label>
+      <select name="niveau_coran">
+        <option value="">— اختر / Choisir —</option>
+        <option value="مبتدئ جدًا: لا يقرأ بعد">مبتدئ جدًا: لا يقرأ بعد</option>
+        <option value="في المستوى التمهيدي للقراءة (يتهجّى الكلمات)">في المستوى التمهيدي للقراءة (يتهجّى الكلمات)</option>
+        <option value="يحفظ بعض السور القِصار">يحفظ بعض السور القِصار</option>
+        <option value="يحفظ جزء عمّ">يحفظ جزء عمّ</option>
+        <option value="يحفظ عدة أجزاء من القرآن الكريم">يحفظ عدة أجزاء من القرآن الكريم</option>
+        <option value="حافظ للقرآن الكريم">حافظ للقرآن الكريم</option>
+      </select>
+    </div>
+
+    <div class="info-banner">
+      📚 <strong>البرنامج:</strong> تعليم القراءة الصحيحة مع التجويد + الحفظ المنهجي للقرآن الكريم<br>
+      <span style="font-size:12px;color:#555;">Lecture correcte avec tajwid + mémorisation progressive</span>
+    </div>
+
+    <!-- ④ DISPONIBILITÉS -->
+    <div class="section-title">🗓️ التوفر — Disponibilités</div>
+
+    <div class="field">
+      <label>الأوقات المفضلة</label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" name="dispo" value="صباح أيام الأسبوع"> صباح — Matin semaine</label>
+        <label class="checkbox-item"><input type="checkbox" name="dispo" value="مساء أيام الأسبوع"> مساء — Après-midi</label>
+        <label class="checkbox-item"><input type="checkbox" name="dispo" value="نهاية الأسبوع"> نهاية الأسبوع — Weekend</label>
+        <label class="checkbox-item"><input type="checkbox" name="dispo" value="مرن"> مرن — Flexible</label>
+      </div>
+    </div>
+
+    <!-- ⑤ TARIF -->
+    <div class="section-title">💰 الاشتراك — Tarif mensuel</div>
+
+    <div class="field">
+      <label><span class="req">*</span> اختر صيغة الاشتراك — Choisir une formule</label>
+      <div class="pricing-cards">
+
+        <div class="price-card" id="card-solo" onclick="selectPrice('solo', this)">
+          <input type="radio" name="formule" value="تسجيل فردي — 50 DH (1er mois) puis 100 DH">
+          <div class="old-price">100 DH</div>
+          <div class="amount">50 <span>DH</span></div>
+          <div class="desc">تسجيل فردي<br><small>Individuel</small></div>
+          <div class="next-months">ثم 100 DH/مois</div>
+        </div>
+
+        <div class="price-card" id="card-parrain" onclick="selectPrice('parrain', this)">
+          <div class="badge">🤝 عرض الصديق</div>
+          <input type="radio" name="formule" value="مع صديق — 40 DH (1er mois) puis 80 DH">
+          <div class="old-price">80 DH</div>
+          <div class="amount">40 <span>DH</span></div>
+          <div class="desc">أنت + صديق<br><small>Avec un ami</small></div>
+          <div class="saving">وفّر 10 DH إضافية</div>
+          <div class="next-months">ثم 80 DH/مois</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="parrainField" class="field">
+      <label>اسم الصديق المدعو — Nom de l'ami parrainé</label>
+      <input type="text" name="parrain_ami" placeholder="عمر الزياني، أيمن بنمسعود...">
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>طريقة الدفع — Paiement</label>
+        <select name="mode_paiement">
+          <option value="">—</option>
+          <option value="نقداً">نقداً — Cash</option>
+          <option value="تحويل">تحويل — Virement</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>تاريخ الانطلاق</label>
+        <input type="date" name="date_debut">
+      </div>
+    </div>
+
+    <!-- ⑥ SUIVI -->
+    <div class="section-title">📝 متابعة — Suivi pédagogique</div>
+
+    <div class="field">
+      <label>هل لديه صعوبات خاصة ؟ — Difficultés ?</label>
+      <div class="checkbox-group">
+        <label class="checkbox-item"><input type="checkbox" name="diff" value="قراءة"> قراءة — Lecture</label>
+        <label class="checkbox-item"><input type="checkbox" name="diff" value="حفظ"> حفظ — Mémorisation</label>
+        <label class="checkbox-item"><input type="checkbox" name="diff" value="تركيز"> تركيز — Concentration</label>
+        <label class="checkbox-item"><input type="checkbox" name="diff" value="لا شيء"> لا شيء — Aucune</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>كيف عرفتم بنا ؟ — Comment nous avez-vous connu ?</label>
+      <select name="source">
+        <option value="">—</option>
+        <option value="توصية">توصية — Bouche à oreille</option>
+        <option value="فيسبوك">فيسبوك — Facebook</option>
+        <option value="لافتة">لافتة — Affiche / Flyer</option>
+        <option value="إنستاغرام">إنستاغرام — Instagram</option>
+        <option value="واتساب">واتساب — WhatsApp</option>
+        <option value="أخرى">أخرى — Autre</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>ملاحظات — Remarques libres</label>
+      <textarea name="notes" placeholder="توقعات الأسرة، طلبات خاصة... / Attentes ou demandes particulières..."></textarea>
+    </div>
+
+    <button type="submit" class="submit-btn">✅ إرسال الاستمارة — Envoyer</button>
+
+    <p class="footer-note">
+      سيتواصل معكم الفريق خلال 24 ساعة عبر واتساب إن شاء الله 📲<br>
+      Notre équipe vous contactera dans les 24h via WhatsApp.
+    </p>
+  </form>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="success">
+    <div class="success-icon">🌙</div>
+    <h2>تم التسجيل بنجاح !<br><small style="font-size:16px;font-weight:400;">Inscription enregistrée</small></h2>
+    <p>
+      سيتواصل معكم الأستاذ معاوية حنا أو الأستاذ شيخ مختار قريباً إن شاء الله.<br><br>
+      Maraouane ou Cheick Moctar vous contactera très prochainement.
+    </p>
+    <div class="ref-badge" id="refBadge">Réf : EL-XXXX</div>
+  </div>
+
+</div>
+
+<script>
+  // ── Google Forms field entry IDs (à remplir après création des champs) ──
+  
+  // Laissés vides pour l'instant — à compléter après avoir ajouté les champs dans Google Forms
+  const GF_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeoHX8gOF4OhyLEuwmNc8IA2EVoyB1UV27C749T0iv4LFrMKQ/formResponse';
+  const GF_FIELDS = {
+    nom:           'entry.1672364679',
+    prenom:        'entry.1225452274',
+    age:           'entry.1212651595',
+    sexe:          'entry.2106350968',
+    niveau_sc:     'entry.644414479',
+    quartier:      'entry.1074360012',
+    parent_nom:    'entry.1690923862',
+    lien:          'entry.1960679776',
+    tel:           'entry.862840337',
+    tel2:          'entry.1731292871',
+    niveau_coran:  'entry.1777099560',
+    dispo:         'entry.1126885347',
+    formule:       'entry.2021450407',
+    parrain_ami:   'entry.2007277362',
+    paiement:      'entry.1583269893',
+    date_debut:    'entry.1300096825',
+    diff:          'entry.1217966983',
+    source:        'entry.1890415290',
+    notes:         'entry.366131855',
+    ref:           'entry.1444018908',
+  };
+
+  function selectPrice(type, el) {
+    document.querySelectorAll('.price-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    el.querySelector('input[type="radio"]').checked = true;
+    document.getElementById('parrainField').style.display = (type === 'parrain') ? 'block' : 'none';
+  }
+
+  document.getElementById('inscriptionForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Validation
+    const required = ['nom','prenom','age','parent_nom','tel'];
+    for (const name of required) {
+      const el = this.elements[name];
+      if (!el || !el.value.trim()) {
+        el && el.focus();
+        if (el) { el.style.borderColor = '#e53e3e'; setTimeout(() => el.style.borderColor = '', 2000); }
+        return;
+      }
+    }
+
+    const btn = document.querySelector('.submit-btn');
+    btn.disabled = true;
+    btn.textContent = '⏳ جاري الإرسال...';
+
+    const data   = new FormData(e.target);
+    const ref    = 'EL-' + Date.now().toString().slice(-6);
+
+    const nom          = data.get('nom') || '';
+    const prenom       = data.get('prenom') || '';
+    const age          = data.get('age') || '';
+    const sexe         = data.get('sexe') || '—';
+    const niveau_sc    = data.get('niveau_scolaire') || '—';
+    const quartier     = data.get('quartier') || '';
+    const parent       = data.get('parent_nom') || '';
+    const lien         = data.get('lien_parent') || '—';
+    const tel          = data.get('tel') || '';
+    const tel2         = data.get('tel2') || '';
+    const niveau_coran = data.get('niveau_coran') || '—';
+    const formule      = data.get('formule') || '—';
+    const ami          = data.get('parrain_ami') || '';
+    const paiement     = data.get('mode_paiement') || '—';
+    const date_debut   = data.get('date_debut') || '—';
+    const dispos       = data.getAll('dispo').join(' | ') || '—';
+    const diffs        = data.getAll('diff').join(' | ') || '—';
+    const source       = data.get('source') || '—';
+    const notes        = data.get('notes') || '';
+
+    // ── 1. Google Forms (→ Google Sheets) ──
+    
+    const gfData = new URLSearchParams();
+    gfData.append(GF_FIELDS.nom,          nom);
+    gfData.append(GF_FIELDS.prenom,       prenom);
+    gfData.append(GF_FIELDS.age,          age);
+    gfData.append(GF_FIELDS.sexe,         sexe);
+    gfData.append(GF_FIELDS.niveau_sc,    niveau_sc);
+    gfData.append(GF_FIELDS.quartier,     quartier);
+    gfData.append(GF_FIELDS.parent_nom,   parent);
+    gfData.append(GF_FIELDS.lien,         lien);
+    gfData.append(GF_FIELDS.tel,          tel);
+    gfData.append(GF_FIELDS.tel2,         tel2);
+    gfData.append(GF_FIELDS.niveau_coran, niveau_coran);
+    gfData.append(GF_FIELDS.dispo,        dispos);
+    gfData.append(GF_FIELDS.formule,      formule);
+    gfData.append(GF_FIELDS.parrain_ami,  ami);
+    gfData.append(GF_FIELDS.paiement,     paiement);
+    gfData.append(GF_FIELDS.date_debut,   date_debut);
+    gfData.append(GF_FIELDS.diff,         diffs);
+    gfData.append(GF_FIELDS.source,       source);
+    gfData.append(GF_FIELDS.notes,        notes);
+    gfData.append(GF_FIELDS.ref,          ref);
+
+    try {
+      await fetch(GF_ACTION, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: gfData
+      });
+    } catch(err) { console.warn('Google Forms error:', err); }
+
+    // ── 2. WhatsApp ──
+    let msg = `📋 *تسجيل جديد — EasyLearning Coran*\n`;
+    msg += `Réf : ${ref}\n\n`;
+    msg += `👦 *المتعلم :* ${prenom} ${nom} — ${age} ans\n`;
+    if (quartier) msg += `🏘️ *الحي :* ${quartier}\n`;
+    msg += `👨 *ولي الأمر :* ${parent} (${lien}) | ${tel}\n`;
+    if (tel2) msg += `📞 *هاتف 2 :* ${tel2}\n`;
+    msg += `📖 *المستوى القرآني :* ${niveau_coran}\n`;
+    msg += `🗓️ *التوفر :* ${dispos}\n`;
+    msg += `💰 *الاشتراك :* ${formule}\n`;
+    if (ami) msg += `🤝 *الصديق المدعو :* ${ami}\n`;
+    msg += `💳 *الدفع :* ${paiement} | ${date_debut}\n`;
+    if (diffs && diffs !== '—') msg += `⚠️ *صعوبات :* ${diffs}\n`;
+    msg += `📣 *المصدر :* ${source}\n`;
+    if (notes) msg += `📝 *ملاحظات :* ${notes}\n`;
+    msg += `\nبارك الله فيكم 🌿`;
+
+    // ── 3. Succès ──
+    document.getElementById('refBadge').textContent = `Réf : ${ref}`;
+    document.getElementById('formBody').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+    window.scrollTo(0, 0);
+
+    setTimeout(() => {
+      window.open(`https://wa.me/212716341966?text=${encodeURIComponent(msg)}`, '_blank');
+    }, 700);
+  });
+</script>
+</body>
+</html>
